@@ -22,7 +22,10 @@
     "app": "npm run build && npm start",
     "cli": "node dist/cli.cjs",
     "mcp": "node dist/mcp.cjs",
-    "demo": "node demo/make-media.mjs"
+    "demo": "node demo/make-media.mjs",
+    "demo:project": "node demo/build-demo.mjs",
+    "test:gui": "node tests/gui/gui-smoke.mjs",
+    "docs:tools": "node scripts/gen-tools-doc.mjs"
   },
   "engines": {
     "node": ">=20"
@@ -34,6 +37,7 @@
     "@vitejs/plugin-react": "^6.3.0",
     "electron": "^45.5.0",
     "esbuild": "^0.28.2",
+    "playwright-core": "^1.65.1",
     "typescript": "~5.9",
     "vite": "^8.4.0",
     "vitest": "^5.1.2"

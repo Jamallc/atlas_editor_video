@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "atlas-video": {
+      "command": "node",
+      "args": ["D:/Editor de vídeo IA/dist/mcp.cjs"],
+      "env": {
+        "ATLAS_PROJECTS_DIR": "D:/Editor de vídeo IA/projects"
+      }
+    }
+  }
+}

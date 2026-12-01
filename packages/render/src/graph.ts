@@ -16,6 +16,8 @@ import {
   propertyAt,
   videoTransitionFactor,
   clamp01,
+  dissolveTail,
+  visualOpacityAt,
   type Clip,
   type ColorClip,
   type MediaAsset,
@@ -110,24 +112,11 @@ function colorFilters(c: Clip): string[] {
   return out;
 }
 
-/** Frames em que o clipe é estendido por baixo de um crossDissolve do próximo clipe. */
 export function tailFrames(p: Project, c: Clip): number {
-  const next = p.clips.find((o) => o.trackId === c.trackId && o.id !== c.id && o.start === clipEnd(c) && o.transitionIn?.type === 'crossDissolve');
-  return next ? next.transitionIn!.duration : 0;
+  return dissolveTail(p.clips, c);
 }
 
-/** Opacidade de um clipe visual num frame local (considerando a extensão de cross dissolve). */
-function visualOpacity(c: Clip, lf: number, tail: number): number {
-  const l = Math.min(lf, c.duration - 1);
-  let o = clamp01(propertyAt(c, 'opacity', l));
-  const tin = c.transitionIn;
-  if (tin && tin.duration > 0) o *= clamp01(lf / tin.duration);
-  if (!tail) {
-    const tout = c.transitionOut;
-    if (tout && tout.duration > 0) o *= clamp01((c.duration - lf) / tout.duration);
-  }
-  return clamp01(o);
-}
+const visualOpacity = visualOpacityAt;
 
 export function buildGraph(p: Project, opts: GraphOptions = {}): BuiltGraph {
   const { width: W, height: H, fps } = p.settings;

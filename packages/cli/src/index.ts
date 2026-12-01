@@ -186,11 +186,9 @@ clip.command('duplicate').requiredOption('--id <clipId>').option('--to <t>').opt
 clip.command('speed').requiredOption('--id <clipId>').requiredOption('--speed <n>').option('--no-ripple').action((o) => call('set_clip_speed', { clipId: o.id, speed: n(o.speed), ripple: o.ripple }));
 clip.command('freeze').requiredOption('--id <clipId>').requiredOption('--at <t>').requiredOption('--duration <t>').action((o) => call('freeze_frame', { clipId: o.id, at: t(o.at), duration: t(o.duration) }));
 clip
-  .command('set')
-  .description('altera propriedades: clip set --id X scale=1.2 opacity=0.8 brightness=0.1 content="Olá"')
-  .requiredOption('--id <clipId...>')
-  .argument('<props...>', 'chave=valor')
-  .action((props: string[], o) => call('update_clip_properties', { clipIds: o.id, ...props.reduce((acc, p) => kv(p, acc), {} as Record<string, unknown>) }));
+  .command('set <clipId> <props...>')
+  .description('altera propriedades: clip set clip_x scale=1.2 opacity=0.8 brightness=0.1 "content=Olá"')
+  .action((clipId: string, props: string[]) => call('update_clip_properties', { clipIds: clipId.split(','), ...props.reduce((acc, p) => kv(p, acc), {} as Record<string, unknown>) }));
 clip
   .command('volume')
   .requiredOption('--id <clipId...>')
@@ -360,7 +358,7 @@ program
   .command('tools')
   .description('lista todas as ferramentas (as mesmas do servidor MCP)')
   .action(() => {
-    if (g().json) return print(TOOLS.map((x) => ({ name: x.name, category: x.category, description: x.description })));
+    if (g().json) return print(TOOLS.map((x) => ({ name: x.name, category: x.category, readOnly: x.readOnly, description: x.description, params: Object.fromEntries(Object.entries(x.shape).map(([k, v]: [string, any]) => [k, { optional: v.isOptional?.() ?? false, description: v.description }])) })));
     let cat = '';
     for (const x of [...TOOLS].sort((a, b) => a.category.localeCompare(b.category))) {
       if (x.category !== cat) console.log(`\n${(cat = x.category).toUpperCase()}`);

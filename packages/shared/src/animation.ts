@@ -142,3 +142,27 @@ export function sourceOut(clip: MediaClip): number {
 export function clipEnd(clip: Clip): Frames {
   return clip.start + clip.duration;
 }
+
+/**
+ * Frames em que um clipe é estendido por baixo de um cross dissolve do próximo clipe encostado.
+ * Usado igualmente pelo preview e pela exportação.
+ */
+export function dissolveTail(clips: Clip[], c: Clip): Frames {
+  const end = c.start + c.duration;
+  const next = clips.find((o) => o.trackId === c.trackId && o.id !== c.id && o.start === end && o.transitionIn?.type === 'crossDissolve');
+  return next ? next.transitionIn!.duration : 0;
+}
+
+/** Opacidade de um clipe visual num frame local (inclui a extensão do cross dissolve). */
+export function visualOpacityAt(c: Clip, lf: number, tail: Frames): number {
+  const l = Math.min(lf, c.duration - 1);
+  let o = clamp01(propertyAt(c, 'opacity', l));
+  const tin = c.transitionIn;
+  if (tin && tin.duration > 0) o *= clamp01(lf / tin.duration);
+  if (!tail) {
+    const tout = c.transitionOut;
+    if (tout && tout.duration > 0) o *= clamp01((c.duration - lf) / tout.duration);
+  }
+  if (c.kind === 'text') o *= textAnimation(c, l).alpha;
+  return clamp01(o);
+}

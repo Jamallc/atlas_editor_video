@@ -1,0 +1,447 @@
+{
+  "format": "atlasproj",
+  "version": 1,
+  "id": "prj_bb33ae",
+  "name": "Demonstração Atlas",
+  "createdAt": "2026-12-01T12:54:14.670Z",
+  "modifiedAt": "2026-12-01T12:54:17.416Z",
+  "revision": 14,
+  "lastAuthor": "claude",
+  "lastAction": "Marcador Cena 3",
+  "settings": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "sampleRate": 48000,
+    "background": "#000000"
+  },
+  "folders": [],
+  "media": [
+    {
+      "id": "med_5fe15f",
+      "name": "cena1_vermelha.mp4",
+      "path": "D:\\Editor de vídeo IA\\demo\\media\\cena1_vermelha.mp4",
+      "relPath": "media\\cena1_vermelha.mp4",
+      "kind": "video",
+      "folder": "",
+      "sizeBytes": 3077565,
+      "durationSec": 8,
+      "hasVideo": true,
+      "hasAudio": true,
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "videoCodec": "h264",
+      "audioCodec": "aac",
+      "audioChannels": 2,
+      "audioSampleRate": 48000,
+      "importedAt": "2026-12-01T12:54:15.140Z"
+    },
+    {
+      "id": "med_84afc3",
+      "name": "cena2_verde.mp4",
+      "path": "D:\\Editor de vídeo IA\\demo\\media\\cena2_verde.mp4",
+      "relPath": "media\\cena2_verde.mp4",
+      "kind": "video",
+      "folder": "",
+      "sizeBytes": 2164849,
+      "durationSec": 6,
+      "hasVideo": true,
+      "hasAudio": true,
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "videoCodec": "h264",
+      "audioCodec": "aac",
+      "audioChannels": 2,
+      "audioSampleRate": 48000,
+      "importedAt": "2026-12-01T12:54:15.234Z"
+    },
+    {
+      "id": "med_859b84",
+      "name": "cena3_azul.mp4",
+      "path": "D:\\Editor de vídeo IA\\demo\\media\\cena3_azul.mp4",
+      "relPath": "media\\cena3_azul.mp4",
+      "kind": "video",
+      "folder": "",
+      "sizeBytes": 3465475,
+      "durationSec": 10,
+      "hasVideo": true,
+      "hasAudio": true,
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "videoCodec": "h264",
+      "audioCodec": "aac",
+      "audioChannels": 2,
+      "audioSampleRate": 48000,
+      "importedAt": "2026-12-01T12:54:15.320Z"
+    },
+    {
+      "id": "med_285bdc",
+      "name": "fala_com_silencio.mp4",
+      "path": "D:\\Editor de vídeo IA\\demo\\media\\fala_com_silencio.mp4",
+      "relPath": "media\\fala_com_silencio.mp4",
+      "kind": "video",
+      "folder": "",
+      "sizeBytes": 234594,
+      "durationSec": 9,
+      "hasVideo": true,
+      "hasAudio": true,
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "videoCodec": "h264",
+      "audioCodec": "aac",
+      "audioChannels": 2,
+      "audioSampleRate": 48000,
+      "importedAt": "2026-12-01T12:54:15.420Z"
+    },
+    {
+      "id": "med_8ed4ac",
+      "name": "logo.png",
+      "path": "D:\\Editor de vídeo IA\\demo\\media\\logo.png",
+      "relPath": "media\\logo.png",
+      "kind": "image",
+      "folder": "",
+      "sizeBytes": 425941,
+      "durationSec": 0,
+      "hasVideo": true,
+      "hasAudio": false,
+      "width": 800,
+      "height": 800,
+      "videoCodec": "png",
+      "importedAt": "2026-12-01T12:54:15.500Z"
+    },
+    {
+      "id": "med_24c591",
+      "name": "musica.m4a",
+      "path": "D:\\Editor de vídeo IA\\demo\\media\\musica.m4a",
+      "relPath": "media\\musica.m4a",
+      "kind": "audio",
+      "folder": "",
+      "sizeBytes": 829303,
+      "durationSec": 40,
+      "hasVideo": false,
+      "hasAudio": true,
+      "audioCodec": "aac",
+      "audioChannels": 2,
+      "audioSampleRate": 48000,
+      "importedAt": "2026-12-01T12:54:15.579Z"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "v1",
+      "kind": "video",
+      "name": "Vídeo 1",
+      "locked": false,
+      "hidden": false,
+      "muted": false,
+      "volume": 1
+    },
+    {
+      "id": "v2",
+      "kind": "video",
+      "name": "Vídeo 2",
+      "locked": false,
+      "hidden": false,
+      "muted": false,
+      "volume": 1
+    },
+    {
+      "id": "a1",
+      "kind": "audio",
+      "name": "Áudio 1",
+      "locked": false,
+      "hidden": false,
+      "muted": false,
+      "volume": 1
+    },
+    {
+      "id": "a2",
+      "kind": "audio",
+      "name": "Áudio 2",
+      "locked": false,
+      "hidden": false,
+      "muted": false,
+      "volume": 1
+    }
+  ],
+  "clips": [
+    {
+      "id": "clip_f3f4f3",
+      "trackId": "v1",
+      "name": "cena1_vermelha.mp4",
+      "start": 0,
+      "duration": 120,
+      "enabled": true,
+      "transform": {
+        "x": 0,
+        "y": 0,
+        "scale": 1,
+        "rotation": 0,
+        "opacity": 1
+      },
+      "color": {
+        "brightness": 0,
+        "contrast": 1,
+        "saturation": 1,
+        "temperature": 6500,
+        "exposure": 0
+      },
+      "effects": [],
+      "keyframes": {},
+      "transitionIn": {
+        "type": "fade",
+        "duration": 15
+      },
+      "transitionOut": null,
+      "volume": 1,
+      "gainDb": 0,
+      "kind": "media",
+      "mediaId": "med_5fe15f",
+      "sourceIn": 30,
+      "speed": 1,
+      "freezeFrame": null,
+      "audioMuted": false
+    },
+    {
+      "id": "clip_3f47e0",
+      "trackId": "v1",
+      "name": "cena2_verde.mp4",
+      "start": 120,
+      "duration": 120,
+      "enabled": true,
+      "transform": {
+        "x": 0,
+        "y": 0,
+        "scale": 1,
+        "rotation": 0,
+        "opacity": 1
+      },
+      "color": {
+        "brightness": 0,
+        "contrast": 1,
+        "saturation": 1,
+        "temperature": 6500,
+        "exposure": 0
+      },
+      "effects": [],
+      "keyframes": {},
+      "transitionIn": {
+        "type": "crossDissolve",
+        "duration": 18
+      },
+      "transitionOut": null,
+      "volume": 1,
+      "gainDb": 0,
+      "kind": "media",
+      "mediaId": "med_84afc3",
+      "sourceIn": 15,
+      "speed": 1,
+      "freezeFrame": null,
+      "audioMuted": false
+    },
+    {
+      "id": "clip_c05a27",
+      "trackId": "v1",
+      "name": "cena3_azul.mp4",
+      "start": 240,
+      "duration": 180,
+      "enabled": true,
+      "transform": {
+        "x": 0,
+        "y": 0,
+        "scale": 1,
+        "rotation": 0,
+        "opacity": 1
+      },
+      "color": {
+        "brightness": 0,
+        "contrast": 1,
+        "saturation": 1,
+        "temperature": 6500,
+        "exposure": 0
+      },
+      "effects": [],
+      "keyframes": {
+        "scale": [
+          {
+            "frame": 0,
+            "value": 1,
+            "easing": "easeInOut"
+          },
+          {
+            "frame": 180,
+            "value": 1.25,
+            "easing": "linear"
+          }
+        ]
+      },
+      "transitionIn": null,
+      "transitionOut": {
+        "type": "fade",
+        "duration": 24
+      },
+      "volume": 1,
+      "gainDb": 0,
+      "kind": "media",
+      "mediaId": "med_859b84",
+      "sourceIn": 60,
+      "speed": 1,
+      "freezeFrame": null,
+      "audioMuted": false
+    },
+    {
+      "id": "clip_9061d9",
+      "trackId": "v2",
+      "name": "Atlas Video Editor",
+      "start": 9,
+      "duration": 90,
+      "enabled": true,
+      "transform": {
+        "x": 0,
+        "y": 0,
+        "scale": 1,
+        "rotation": 0,
+        "opacity": 1
+      },
+      "color": {
+        "brightness": 0,
+        "contrast": 1,
+        "saturation": 1,
+        "temperature": 6500,
+        "exposure": 0
+      },
+      "effects": [],
+      "keyframes": {},
+      "transitionIn": null,
+      "transitionOut": null,
+      "volume": 1,
+      "gainDb": 0,
+      "kind": "text",
+      "text": {
+        "content": "Atlas Video Editor",
+        "font": "Arial",
+        "size": 110,
+        "color": "#ffffff",
+        "bold": true,
+        "italic": false,
+        "align": "center",
+        "strokeColor": "#000000",
+        "strokeWidth": 0,
+        "boxColor": "#000000",
+        "boxOpacity": 0,
+        "boxPadding": 16,
+        "shadow": true,
+        "animationIn": "fade",
+        "animationOut": "fade",
+        "animationDuration": 10
+      }
+    },
+    {
+      "id": "clip_bb01ee",
+      "trackId": "v2",
+      "name": "Editado pelo Claude via MCP/CLI",
+      "start": 135,
+      "duration": 90,
+      "enabled": true,
+      "transform": {
+        "x": 0,
+        "y": 302.4,
+        "scale": 1,
+        "rotation": 0,
+        "opacity": 1
+      },
+      "color": {
+        "brightness": 0,
+        "contrast": 1,
+        "saturation": 1,
+        "temperature": 6500,
+        "exposure": 0
+      },
+      "effects": [],
+      "keyframes": {},
+      "transitionIn": null,
+      "transitionOut": null,
+      "volume": 1,
+      "gainDb": 0,
+      "kind": "text",
+      "text": {
+        "content": "Editado pelo Claude via MCP/CLI",
+        "font": "Arial",
+        "size": 56,
+        "color": "#ffffff",
+        "bold": true,
+        "italic": false,
+        "align": "center",
+        "strokeColor": "#000000",
+        "strokeWidth": 0,
+        "boxColor": "#000000",
+        "boxOpacity": 0.45,
+        "boxPadding": 16,
+        "shadow": true,
+        "animationIn": "fade",
+        "animationOut": "fade",
+        "animationDuration": 10
+      }
+    },
+    {
+      "id": "clip_f935f7",
+      "trackId": "a1",
+      "name": "musica.m4a",
+      "start": 0,
+      "duration": 420,
+      "enabled": true,
+      "transform": {
+        "x": 0,
+        "y": 0,
+        "scale": 1,
+        "rotation": 0,
+        "opacity": 1
+      },
+      "color": {
+        "brightness": 0,
+        "contrast": 1,
+        "saturation": 1,
+        "temperature": 6500,
+        "exposure": 0
+      },
+      "effects": [],
+      "keyframes": {},
+      "transitionIn": {
+        "type": "fade",
+        "duration": 15
+      },
+      "transitionOut": {
+        "type": "fade",
+        "duration": 45
+      },
+      "volume": 0.25,
+      "gainDb": 0,
+      "kind": "media",
+      "mediaId": "med_24c591",
+      "sourceIn": 0,
+      "speed": 1,
+      "freezeFrame": null,
+      "audioMuted": false
+    }
+  ],
+  "markers": [
+    {
+      "id": "mk_afbbf5",
+      "frame": 120,
+      "name": "Cena 2",
+      "description": "Entrada do verde",
+      "color": "#ffd60a"
+    },
+    {
+      "id": "mk_16fe38",
+      "frame": 240,
+      "name": "Cena 3",
+      "description": "",
+      "color": "#ffd60a"
+    }
+  ]
+}

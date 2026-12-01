@@ -2,7 +2,7 @@
 
 **Feature Branch**: `001-atlas-video-editor`
 **Created**: 2026-12-01
-**Status**: Em implementação
+**Status**: MVP implementado e validado (ver ROADMAP.md)
 **Input**: "Crie um editor de vídeo no estilo Adobe Premiere que Claude possa abrir em uma sessão e editar qualquer vídeo que eu pedir" (prompt completo do usuário: editor desktop profissional, timeline multi-faixa, preview, propriedades, exportação FFmpeg, integração Claude via MCP e CLI sobre o mesmo motor e o mesmo arquivo de projeto).
 
 ## User Scenarios & Testing *(mandatory)*
