@@ -8,6 +8,7 @@ import { Monitor } from './components/Monitor';
 import { Properties } from './components/Properties';
 import { Timeline } from './components/Timeline';
 import { ExportDialog } from './components/ExportDialog';
+import { ChatPanel, toggleChat } from './components/ChatPanel';
 import { doRedo, doSave, doUndo, ShortcutsDialog, Toasts, TOOL_KEYS, Toolbar, TopBar, Welcome } from './components/Chrome';
 
 function applyProject(payload: Parameters<Parameters<typeof api.onProjectChanged>[0]>[0]) {
@@ -21,6 +22,8 @@ function applyProject(payload: Parameters<Parameters<typeof api.onProjectChanged
     path: payload.path,
     selection: switched ? [] : s.selection.filter((id) => ids.has(id)),
     selectedMarker: switched ? null : s.selectedMarker,
+    inPoint: switched ? null : s.inPoint,
+    outPoint: switched ? null : s.outPoint,
     playhead: switched ? 0 : Math.min(s.playhead, Math.max(0, timelineEnd(payload.project))),
     welcome: switched || payload.reason === 'local' ? false : s.welcome,
     externalFlash: external ? { author: payload.project.lastAuthor, action: payload.project.lastAction, at: Date.now() } : s.externalFlash,
@@ -45,6 +48,8 @@ function useShortcuts() {
       if (ctrl && k === 's') return e.preventDefault(), doSave();
       if (ctrl && k === 'i') return e.preventDefault(), safe(() => api.importDialog());
       if (ctrl && k === 'e') return e.preventDefault(), store.set({ exportOpen: true });
+      if (ctrl && k === 'l') return e.preventDefault(), toggleChat();
+      if (ctrl && e.shiftKey && k === 'x') return e.preventDefault(), store.set({ inPoint: null, outPoint: null });
       if (ctrl && k === 'a') return e.preventDefault(), store.set({ selection: p.clips.map((c) => c.id) });
       if (ctrl && k === 'c') {
         const clips = p.clips.filter((c) => s.selection.includes(c.id));
@@ -98,6 +103,21 @@ function useShortcuts() {
             store.set({ selectedMarker: null });
           }
           return;
+        case 'i':
+        case 'I':
+          return store.set({ inPoint: s.playhead, outPoint: s.outPoint !== null && s.outPoint <= s.playhead ? null : s.outPoint });
+        case 'o':
+        case 'O':
+          return store.set({ outPoint: s.playhead, inPoint: s.inPoint !== null && s.inPoint >= s.playhead ? null : s.inPoint });
+        case 'x':
+        case 'X': {
+          if (e.altKey) return store.set({ inPoint: null, outPoint: null });
+          // Marca o intervalo dos clipes selecionados (ou do clipe sob o playhead).
+          const sel = p.clips.filter((c) => s.selection.includes(c.id));
+          const pool = sel.length ? sel : p.clips.filter((c) => c.start <= s.playhead && clipEnd(c) > s.playhead);
+          if (!pool.length) return toast('Selecione um clipe (ou posicione o playhead sobre um) para marcar o intervalo.');
+          return store.set({ inPoint: Math.min(...pool.map((c) => c.start)), outPoint: Math.max(...pool.map(clipEnd)) });
+        }
         case 'Escape':
           return store.set({ selection: [], selectedMarker: null, exportOpen: false, shortcutsOpen: false });
         case '+':
@@ -127,6 +147,7 @@ function useShortcuts() {
 export function App() {
   const hasProject = useStore((s) => !!s.project);
   const welcome = useStore((s) => s.welcome);
+  const chatOpen = useStore((s) => s.chatOpen);
   useShortcuts();
   useEffect(() => {
     api.getProject().then((p) => p && applyProject({ ...p, reason: 'local' })).catch(() => {});
@@ -138,6 +159,7 @@ export function App() {
       if (a === 'save') doSave();
       if (a === 'export') store.set({ exportOpen: true });
       if (a === 'shortcuts') store.set({ shortcutsOpen: true });
+      if (a === 'chat') toggleChat();
     });
     return () => {
       off1();
@@ -151,7 +173,7 @@ export function App() {
       {!hasProject || welcome ? (
         <Welcome />
       ) : (
-        <main className="workspace">
+        <main className={chatOpen ? 'workspace with-chat' : 'workspace'}>
           <MediaPanel />
           <Monitor />
           <Properties />
@@ -159,6 +181,7 @@ export function App() {
             <Toolbar />
             <Timeline />
           </div>
+          {chatOpen && <ChatPanel />}
         </main>
       )}
       <ExportDialog />

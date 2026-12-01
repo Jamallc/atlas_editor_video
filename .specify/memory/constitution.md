@@ -40,7 +40,9 @@ JSON estruturadas. Um agente deve conseguir editar sem conhecer a implementaçã
 - Electron com `contextIsolation: true`, `nodeIntegration: false`, `sandbox: true`; o renderer só fala
   com o processo principal por uma API mínima exposta no preload.
 - Mídias locais servidas ao renderer apenas por protocolo próprio somente-leitura (`atlas-media://`).
-- Funcionamento 100% local, sem serviços na nuvem.
+- Funcionamento 100% local, sem serviços na nuvem. Única exceção (opcional, emenda 1.1.0): o painel de chat do
+  Claude, que executa o Claude Code já instalado e logado pelo usuário; o Atlas não guarda credenciais e o Claude
+  só recebe as ferramentas do servidor `atlas-video` (sem shell ou acesso a arquivos).
 
 ## Fluxo de desenvolvimento
 
@@ -55,4 +57,4 @@ JSON estruturadas. Um agente deve conseguir editar sem conhecer a implementaçã
 Esta constituição prevalece sobre outras práticas do projeto. Emendas exigem atualização deste arquivo,
 justificativa e incremento de versão. Revisões de código verificam conformidade com os princípios I–VII.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-01 | **Last Amended**: 2026-12-01
+**Version**: 1.1.0 | **Ratified**: 2026-12-01 | **Last Amended**: 2026-12-01 (1.1.0: exceção do painel Claude)

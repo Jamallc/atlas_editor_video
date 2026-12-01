@@ -25,6 +25,7 @@
     "demo": "node demo/make-media.mjs",
     "demo:project": "node demo/build-demo.mjs",
     "test:gui": "node tests/gui/gui-smoke.mjs",
+    "test:gui:claude": "node tests/gui/chat-smoke.mjs",
     "docs:tools": "node scripts/gen-tools-doc.mjs"
   },
   "engines": {

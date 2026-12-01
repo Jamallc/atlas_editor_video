@@ -8,10 +8,11 @@ import { app, BrowserWindow, dialog, ipcMain, Menu, protocol, shell } from 'elec
 import { createReadStream, existsSync, statSync, watch, type FSWatcher } from 'node:fs';
 import path from 'node:path';
 import { Readable } from 'node:stream';
-import { executeCommand, ProjectStore, AtlasError } from '@atlas/core';
+import { describeEditorContext, executeCommand, ProjectStore, AtlasError, type EditorContext } from '@atlas/core';
 import { EXPORT_PRESETS, PROJECT_PRESETS, type ExportSettings } from '@atlas/shared';
 import { cacheKey, makeProxy, probeMedia, renderFrame, resolveExportSettings, thumbnail, waveformPeaks, runFFmpeg, ExportManager } from '@atlas/render';
 import { readState, runTool, Session } from '@atlas/tools';
+import { ClaudeChat } from './claude/chat';
 
 protocol.registerSchemesAsPrivileged([
   { scheme: 'atlas-media', privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true, corsEnabled: true } },
@@ -23,6 +24,8 @@ let watcher: FSWatcher | null = null;
 let pollTimer: NodeJS.Timeout | null = null;
 let lastRevision = -1;
 let lastBackupRevision = -1;
+/** Painel de chat: Claude Code headless + servidor MCP atlas-video (dist/mcp.cjs). */
+const chat = new ClaudeChat({ mcpScript: path.join(__dirname, '..', 'mcp.cjs'), emit: (e) => send('claude:event', e) });
 
 const MIME: Record<string, string> = {
   '.mp4': 'video/mp4', '.m4v': 'video/mp4', '.mov': 'video/quicktime', '.webm': 'video/webm', '.mkv': 'video/x-matroska',
@@ -340,6 +343,20 @@ function registerIpc() {
   ipcMain.handle('export:history', wrap(async () => ExportManager.history((await requireStore()).path)));
   ipcMain.handle('shell:showItem', wrap(async (p: string) => shell.showItemInFolder(p)));
   ipcMain.handle('shell:openPath', wrap(async (p: string) => shell.openPath(p)));
+  ipcMain.handle('claude:status', wrap(async () => chat.status()));
+  ipcMain.handle(
+    'claude:send',
+    wrap(async (text: string, ctx: EditorContext = {}, model?: string | null) => {
+      const s = await requireStore();
+      if (!text || !text.trim()) throw new AtlasError('Mensagem vazia.');
+      const p = await s.refresh();
+      const context = describeEditorContext(p, ctx);
+      chat.send({ text: text.trim(), projectPath: s.path, context, model });
+      return { context };
+    }),
+  );
+  ipcMain.handle('claude:cancel', wrap(async () => chat.cancel()));
+  ipcMain.handle('claude:reset', wrap(async () => chat.reset()));
   session.exports.onUpdate((job) => send('export:update', job));
 }
 
@@ -370,7 +387,7 @@ function buildMenu() {
     },
     {
       label: 'Exibir',
-      submenu: [{ role: 'reload', label: 'Recarregar' }, { role: 'toggleDevTools', label: 'Ferramentas de desenvolvedor' }, { type: 'separator' }, { role: 'togglefullscreen', label: 'Tela cheia' }],
+      submenu: [{ label: 'Painel do Claude', click: menuSend('chat') }, { type: 'separator' }, { role: 'reload', label: 'Recarregar' }, { role: 'toggleDevTools', label: 'Ferramentas de desenvolvedor' }, { type: 'separator' }, { role: 'togglefullscreen', label: 'Tela cheia' }],
     },
     {
       label: 'Ajuda',
@@ -446,4 +463,5 @@ else {
     }, 5 * 60 * 1000);
   });
   app.on('window-all-closed', () => app.quit());
+  app.on('will-quit', () => chat.dispose());
 }

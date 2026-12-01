@@ -29,6 +29,11 @@ export interface UIState {
   previewScale: 'fit' | number;
   externalFlash: { author: string; action: string; at: number } | null;
   mediaFilter: { kind: 'all' | 'video' | 'audio' | 'image'; search: string; folder: string | null };
+  /** Intervalo marcado na timeline (frames; I/O, Shift+arrastar na régua). */
+  inPoint: number | null;
+  outPoint: number | null;
+  /** Painel de chat do Claude aberto. */
+  chatOpen: boolean;
 }
 
 let state: UIState = {
@@ -49,6 +54,9 @@ let state: UIState = {
   previewScale: 'fit',
   externalFlash: null,
   mediaFilter: { kind: 'all', search: '', folder: null },
+  inPoint: null,
+  outPoint: null,
+  chatOpen: localStorage.getItem('atlas.chatOpen') === '1',
 };
 const listeners = new Set<() => void>();
 

@@ -42,5 +42,8 @@ Sem MCP? Use a CLI: `node dist/cli.cjs --project <arquivo> <comando>` ou
   Nova operação = novo comando no core (com schema zod) → aparece automaticamente na CLI (`run`) e no MCP.
 - Tempo em frames inteiros (`@atlas/shared/time`). Preview e exportação compartilham `@atlas/shared` (geometria, opacidade, keyframes).
 - Comandos: `npm run build`, `npm run typecheck`, `npm test` (unit + render com FFmpeg + cenário MCP),
-  `npm run test:gui` (Electron real via Playwright; requer `npm run demo:project`), `npm run app` (abre a interface).
+  `npm run test:gui` (Electron real via Playwright; requer `npm run demo:project`), `npm run test:gui:claude`
+  (painel de chat com o Claude real — usa o login do usuário), `npm run app` (abre a interface).
+- Painel de chat do Claude: `apps/desktop/src/claude/` (Claude Code headless + MCP), contexto de seleção em
+  `packages/core/src/editorContext.ts`, UI em `apps/renderer/src/components/ChatPanel.tsx` (spec 002).
 - Windows, FFmpeg no PATH (ou `ATLAS_FFMPEG`/`ATLAS_FFPROBE`).

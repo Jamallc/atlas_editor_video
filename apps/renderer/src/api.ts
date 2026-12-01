@@ -13,6 +13,33 @@ export interface Waveform {
   durationSec: number;
 }
 
+export interface ClaudeStatus {
+  available: boolean;
+  executable: string | null;
+  source: string | null;
+  busy: boolean;
+  running: boolean;
+  sessionId: string | null;
+  projectPath: string | null;
+}
+
+export interface EditorContextInput {
+  clipIds?: string[];
+  inPoint?: number | null;
+  outPoint?: number | null;
+  playhead?: number;
+  markerId?: string | null;
+}
+
+export type ClaudeEvent =
+  | { type: 'init'; sessionId: string; model?: string; tools: number; mcpOk: boolean }
+  | { type: 'text'; text: string }
+  | { type: 'tool'; id: string; name: string; input: unknown }
+  | { type: 'tool_result'; id: string; ok: boolean; summary: string }
+  | { type: 'done'; ok: boolean; error?: string; costUsd?: number; durationMs?: number }
+  | { type: 'status'; state: 'starting' | 'busy' | 'idle' | 'stopped' | 'unavailable'; detail?: string }
+  | { type: 'error'; message: string };
+
 export interface AtlasApi {
   info(): Promise<{ version: string; presets: any[]; projectPresets: string[]; recent: { path: string; name: string; openedAt: string }[] }>;
   getProject(): Promise<{ project: Project; path: string } | null>;
@@ -41,6 +68,11 @@ export interface AtlasApi {
   openPath(p: string): Promise<void>;
   mediaUrl(p: string): string;
   pathForFile(f: File): string;
+  claudeStatus(): Promise<ClaudeStatus>;
+  claudeSend(text: string, ctx: EditorContextInput, model?: string | null): Promise<{ context: string | null }>;
+  claudeCancel(): Promise<boolean>;
+  claudeReset(): Promise<void>;
+  onClaudeEvent(cb: (e: ClaudeEvent) => void): () => void;
   onProjectChanged(cb: (p: { project: Project; path: string; reason: 'local' | 'external' } | null) => void): () => void;
   onExportUpdate(cb: (j: ExportJob) => void): () => void;
   onMenu(cb: (action: string) => void): () => void;

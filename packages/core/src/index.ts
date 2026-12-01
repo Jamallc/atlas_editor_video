@@ -5,3 +5,4 @@ export * from './store';
 export * from './validate';
 export * from './describe';
 export * from './commands/index';
+export * from './editorContext';

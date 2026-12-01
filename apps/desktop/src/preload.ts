@@ -49,6 +49,11 @@ const api = {
   mediaUrl: (p: string) => `atlas-media://media/${encodeURIComponent(p)}`,
   /** Caminho de um arquivo arrastado do Explorer. */
   pathForFile: (f: File) => webUtils.getPathForFile(f),
+  claudeStatus: () => call('claude:status'),
+  claudeSend: (text: string, ctx: unknown, model?: string | null) => call('claude:send', text, ctx, model),
+  claudeCancel: () => call('claude:cancel'),
+  claudeReset: () => call('claude:reset'),
+  onClaudeEvent: (cb: (e: any) => void) => on('claude:event', cb),
   onProjectChanged: (cb: (p: any) => void) => on('project:changed', cb),
   onExportUpdate: (cb: (j: any) => void) => on('export:update', cb),
   onMenu: (cb: (action: string) => void) => on('menu', cb),

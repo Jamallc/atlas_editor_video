@@ -14,6 +14,7 @@ type Drag =
   | { type: 'move'; ids: string[]; anchor: string; x0: number; y0: number; df: number; track: string | null; moved: boolean }
   | { type: 'trimL' | 'trimR' | 'stretch'; id: string; x0: number; edge: number; moved: boolean }
   | { type: 'scrub' }
+  | { type: 'range'; anchor: number }
   | { type: 'pan'; x0: number; left0: number };
 
 interface Menu {
@@ -119,6 +120,10 @@ export function Timeline() {
     const onMove = (e: MouseEvent) => {
       const d = dragRef.current!;
       if (d.type === 'scrub') return store.set({ playhead: frameAt(e.clientX), playing: false });
+      if (d.type === 'range') {
+        const fr = frameAt(e.clientX);
+        return store.set({ inPoint: Math.min(d.anchor, fr), outPoint: Math.max(d.anchor, fr) });
+      }
       if (d.type === 'pan') {
         scrollRef.current!.scrollLeft = d.left0 - (e.clientX - d.x0);
         return;
@@ -335,10 +340,17 @@ export function Timeline() {
               className="tl-ruler"
               onMouseDown={(e) => {
                 if (tool === 'marker') return run('add_marker', { time: f(frameAt(e.clientX)) });
+                if (e.shiftKey) {
+                  // Shift + arrastar na régua marca o intervalo (In/Out).
+                  const fr = frameAt(e.clientX);
+                  store.set({ inPoint: fr, outPoint: fr });
+                  return setDrag({ type: 'range', anchor: fr });
+                }
                 store.set({ playhead: frameAt(e.clientX), playing: false });
                 setDrag({ type: 'scrub' });
               }}
             >
+              <RangeBand where="ruler" />
               {ticks.map((t) => (
                 <div key={t.sec} className={cls('tick', t.major && 'major')} style={{ left: (t.sec * pxPerSec) }}>
                   {t.major && <span>{fmtRuler(t.sec)}</span>}
@@ -470,6 +482,7 @@ export function Timeline() {
           {project.markers.map((m) => (
             <div key={m.id} className="marker-line" style={{ left: xOf(m.frame), borderColor: m.color }} />
           ))}
+          <RangeBand where="lanes" />
           {snapLine !== null && <div className="snap-line" style={{ left: xOf(snapLine) }} />}
           <Playhead />
         </div>
@@ -505,6 +518,23 @@ function fmtRuler(sec: number) {
   const m = Math.floor(sec / 60);
   const s = sec - m * 60;
   return m ? `${m}:${String(Math.floor(s)).padStart(2, '0')}` : `${Number.isInteger(s) ? s : s.toFixed(2)}s`;
+}
+
+/** Intervalo marcado (In/Out): faixa na régua e sombreamento sobre as faixas. */
+function RangeBand({ where }: { where: 'ruler' | 'lanes' }) {
+  const inPoint = useStore((s) => s.inPoint);
+  const outPoint = useStore((s) => s.outPoint);
+  const pxPerSec = useStore((s) => s.pxPerSec);
+  const project = useStore((s) => s.project);
+  if (!project || (inPoint === null && outPoint === null)) return null;
+  const fps = project.settings.fps;
+  const a = inPoint ?? 0;
+  const b = outPoint ?? Math.max(a + 1, timelineEnd(project));
+  if (b <= a) return null;
+  const left = (a / fps) * pxPerSec + (where === 'lanes' ? HEADER_W : 0);
+  const width = Math.max(2, ((b - a) / fps) * pxPerSec);
+  const title = `Intervalo marcado: ${tc(a, fps)} → ${tc(b, fps)} (${((b - a) / fps).toFixed(2)}s) — Ctrl+Shift+X limpa`;
+  return <div className={cls('range-band', where)} style={{ left, width }} title={where === 'ruler' ? title : undefined} data-in={a} data-out={b} />;
 }
 
 function Playhead() {

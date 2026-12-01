@@ -4,6 +4,7 @@ import { api } from '../api';
 import { safe, store, toast, useStore, type Tool } from '../store';
 import { cls } from '../util';
 import { Icon } from './Icon';
+import { toggleChat } from './ChatPanel';
 
 export async function doUndo() {
   const r = await safe(() => api.undo());
@@ -22,6 +23,7 @@ export function TopBar() {
   const project = useStore((s) => s.project);
   const path = useStore((s) => s.path);
   const flash = useStore((s) => s.externalFlash);
+  const chatOpen = useStore((s) => s.chatOpen);
   const [, force] = useState(0);
   useEffect(() => {
     if (!flash) return;
@@ -56,6 +58,9 @@ export function TopBar() {
         )}
       </div>
       <div className="row gap4">
+        <button className={cls('btn ghost claude-toggle', chatOpen && 'on')} disabled={!project} onClick={() => toggleChat()} title="Pedir edições ao Claude (Ctrl+L)">
+          <Icon name="sparkle" size={14} /> Claude
+        </button>
         <button className="icon-btn" title="Atalhos de teclado" onClick={() => store.set({ shortcutsOpen: true })}><Icon name="keyboard" /></button>
         <button className="btn accent" disabled={!project} onClick={() => store.set({ exportOpen: true })}>
           <Icon name="export" size={14} /> Exportar
@@ -185,6 +190,10 @@ const SHORTCUTS: [string, string][] = [
   ['Ctrl + I', 'Importar mídias'],
   ['Ctrl + E', 'Exportar'],
   ['+ / −', 'Zoom da timeline (Ctrl + roda do mouse)'],
+  ['I / O', 'Marcar entrada / saída do intervalo (ou Shift + arrastar na régua)'],
+  ['X', 'Marcar o intervalo dos clipes selecionados'],
+  ['Ctrl + Shift + X / Alt + X', 'Limpar entrada/saída'],
+  ['Ctrl + L', 'Abrir/fechar o painel do Claude'],
   ['V C H T Z M R', 'Ferramentas: seleção, corte, mão, texto, zoom, marcador, duração'],
   ['Esc', 'Limpar seleção'],
 ];

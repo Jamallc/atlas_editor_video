@@ -194,7 +194,7 @@ export function buildGraph(p: Project, opts: GraphOptions = {}): BuiltGraph {
       const n = ve - vs;
       const lf0 = vs - c.start;
       const offOut = (vs - R0) / fps;
-      const enable = `between(t,${num(offOut)},${num(offOut + n / fps - 0.5 / fps)})`;
+      const enable = `between(t,${num(offOut - 0.5 / fps)},${num(offOut + n / fps - 0.5 / fps)})`;
 
       if (c.kind === 'text') {
         const next = `c${label++}`;
@@ -274,7 +274,7 @@ export function buildGraph(p: Project, opts: GraphOptions = {}): BuiltGraph {
         const k = fit * c.transform.scale;
         chain.push(`scale=${even(baseW * k)}:${even(baseH * k)}`);
       }
-      chain.push(`setpts=PTS-STARTPTS+${num(offOut)}/TB`);
+      chain.push(`setpts=PTS-STARTPTS+round(${num(offOut)}/TB)`);
       const lbl = `v${label++}`;
       chains.push(`${src}${chain.join(',')}[${lbl}]`);
 
@@ -368,7 +368,7 @@ function drawText(p: Project, c: TextClip, vs: number, n: number, R0: number, fi
     `x='(w-text_w)/2+(${xe})'`,
     `y='(h-text_h)/2+(${ye})+(${dy})'`,
     `text_align=${s.align === 'left' ? 'L' : s.align === 'right' ? 'R' : 'C'}`,
-    `enable='between(t,${num(offOut)},${num(offOut + n / fps - 0.5 / fps)})'`,
+    `enable='between(t,${num(offOut - 0.5 / fps)},${num(offOut + n / fps - 0.5 / fps)})'`,
   ];
   if (s.strokeWidth > 0) parts.push(`borderw=${Math.round(s.strokeWidth)}`, `bordercolor=${hex(s.strokeColor)}`);
   if (s.boxOpacity > 0) parts.push('box=1', `boxcolor=${hex(s.boxColor)}@${num(s.boxOpacity)}`, `boxborderw=${Math.round(s.boxPadding)}`);

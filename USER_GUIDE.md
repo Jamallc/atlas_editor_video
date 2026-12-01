@@ -46,6 +46,21 @@ Com o projeto aberto, peça ao Claude (Claude Code nesta pasta) o que quiser edi
 na timeline, e o selo no topo mostra "Claude: <ação>". Você pode continuar editando manualmente; o Claude sempre lê
 o estado atual antes de editar.
 
+### Chat do Claude dentro do editor
+
+Clique em **Claude** na barra superior (ou `Ctrl+L`) para abrir o painel à direita. Escreva o pedido
+("corte os silêncios", "título no início com fade", "música a 15%") e pressione Enter: a resposta aparece aos poucos,
+com a lista das ferramentas que o Claude está usando, e a timeline muda na hora. `Ctrl+Z` desfaz qualquer alteração.
+
+- **Limitar a um trecho**: marque um intervalo com `I` (entrada) e `O` (saída) no playhead, `X` (intervalo dos clipes
+  selecionados) ou **Shift + arrastar na régua**. O intervalo fica amarelo na régua; `Ctrl+Shift+X` (ou `Alt+X`) limpa.
+- **Limitar a clipes**: selecione os clipes (ou um marcador). O painel mostra chips "Limitar a: …"; desmarque a caixa
+  para pedir algo sobre o projeto inteiro. Em cada mensagem, "ver contexto" mostra exatamente o que foi enviado.
+- **Parar** interrompe o pedido; **+** começa uma conversa nova; o seletor escolhe o modelo (padrão, Sonnet, Opus, Haiku).
+- Usa o **Claude Code já instalado e logado** neste computador (inclusive o que vem com o app Claude Desktop) — não pede
+  chave de API e consome a cota da sua conta. Se não for encontrado, instale o Claude Code e faça login, ou defina
+  `ATLAS_CLAUDE` com o caminho do executável. Por segurança, o Claude do painel só tem as ferramentas do editor.
+
 ## Exportar
 
 `Ctrl+E` ou **Exportar**: escolha uma predefinição (1080p 30/60, 4K 30/60, vertical, horizontal, quadrado) ou
@@ -69,6 +84,9 @@ segundo plano se você fechar a janela de diálogo.
 | Ctrl+S / Ctrl+I / Ctrl+E | Salvar ponto de restauração / importar / exportar |
 | + / − | Zoom da timeline |
 | V C H T Z M R | Ferramentas |
+| I / O / X | Marcar entrada / saída / intervalo dos clipes selecionados |
+| Ctrl+Shift+X ou Alt+X | Limpar o intervalo |
+| Ctrl+L | Painel do Claude |
 | Esc | Limpar seleção |
 
 ## Problemas comuns
