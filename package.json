@@ -1,0 +1,48 @@
+{
+  "name": "atlas-video-editor",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Atlas Video Editor — editor de vídeo não linear controlável por IA (Electron + MCP + CLI)",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "bin": {
+    "atlas-video": "dist/cli.cjs"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:renderer": "vite build --config apps/renderer/vite.config.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "dev": "node scripts/dev.mjs",
+    "start": "electron dist/desktop/main.cjs",
+    "app": "npm run build && npm start",
+    "cli": "node dist/cli.cjs",
+    "mcp": "node dist/mcp.cjs",
+    "demo": "node demo/make-media.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "electron": "^45.5.0",
+    "esbuild": "^0.28.2",
+    "typescript": "~5.9",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "commander": "^15.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  }
+}

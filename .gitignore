@@ -1,0 +1,8 @@
+node_modules/
+dist/
+out/
+*.atlasproj.d/
+demo/media/
+demo/output/
+*.log
+.vite/
